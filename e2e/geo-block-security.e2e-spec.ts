@@ -1,4 +1,4 @@
-import { startLicenceStub } from './local-licence-env';
+import { startLicenceStub, trustLicenceStub } from './local-licence-env';
 import { mergeConfig, RequestContextService, SessionService, TransactionalConnection, User } from '@vendure/core';
 import { createTestEnvironment, registerInitializer, SimpleGraphQLClient, SqljsInitializer, testConfig } from '@vendure/testing';
 import { gql } from 'graphql-tag';
@@ -43,6 +43,7 @@ describe('geo-block security', () => {
         stub = await startLicenceStub(true);
         await server.init({ initialData, productsCsvPath: '', customerCount: 0 } as any);
         // Evaluation active (from the local stub) → premium routes (simulate) are on.
+        trustLicenceStub((GeoBlockPlugin as any).evalClientInternal);
         await (GeoBlockPlugin as any).evalClientInternal?.check();
         expect(GeoBlockPlugin.hasPremiumAccess()).toBe(true);
 

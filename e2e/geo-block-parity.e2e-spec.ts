@@ -6,7 +6,7 @@
  * codes, "Add my IP", the country-source diagnostic, the settings overrides
  * and the opt-in server-side purchase enforcement (off by default, fail open).
  */
-import { startLicenceStub } from './local-licence-env';
+import { startLicenceStub, trustLicenceStub } from './local-licence-env';
 import { mergeConfig } from '@vendure/core';
 import { createTestEnvironment, registerInitializer, SimpleGraphQLClient, SqljsInitializer, testConfig } from '@vendure/testing';
 import { gql } from 'graphql-tag';
@@ -53,6 +53,7 @@ describe('geo-block 0.15.0 parity (free tier)', () => {
     beforeAll(async () => {
         stub = await startLicenceStub(false);
         await server.init({ initialData, productsCsvPath: '', customerCount: 0 } as any);
+        trustLicenceStub((GeoBlockPlugin as any).evalClientInternal);
         await (GeoBlockPlugin as any).evalClientInternal?.check();
         expect(GeoBlockPlugin.hasPremiumAccess()).toBe(false);
         await adminClient.asSuperAdmin();

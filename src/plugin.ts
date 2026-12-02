@@ -276,7 +276,7 @@ export class GeoBlockPlugin {
     }
     static startEvaluation(): void {
         if (!GeoBlockPlugin.evalClientInternal) {
-            GeoBlockPlugin.evalClientInternal = new EvaluationClient({ packageName: PKG_NAME, packageVersion: PKG_VERSION });
+            GeoBlockPlugin.evalClientInternal = new EvaluationClient({ packageName: PKG_NAME, packageVersion: PKG_VERSION, site: () => GeoBlockPlugin.licenceHost || null });
             if (GeoBlockPlugin.statsProvider) GeoBlockPlugin.evalClientInternal.setStatsProvider(GeoBlockPlugin.statsProvider);
             GeoBlockPlugin.evalClientInternal.start();
         }
