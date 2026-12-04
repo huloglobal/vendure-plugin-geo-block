@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Database migration for 0.15.0: two new Channel custom-field columns,
  *   `customFieldsGeoblockmaintenance`      (text, nullable)       — per-channel maintenance window

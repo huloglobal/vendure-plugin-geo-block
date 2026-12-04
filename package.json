@@ -1,6 +1,6 @@
 {
   "name": "@huloglobal/vendure-plugin-geo-block",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "description": "Per-channel geo-restriction for Vendure storefronts: allow or block by country, region preset, state or province, with server-side purchase enforcement, IPv4/IPv6 allowlist, business hours, per-channel maintenance windows, local MaxMind fallback, verified search-bot allowlist, soft-block mode and a branded block page.",
   "license": "AGPL-3.0-only",
   "author": "Wayne Garrison <wayne@garrison.me.uk>",
@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "graphql-tag": "^2.12.7",
-    "@huloglobal/vendure-licence-sdk": "^0.15.8"
+    "@huloglobal/vendure-licence-sdk": "^0.16.0"
   },
   "peerDependencies": {
     "@nestjs/common": ">=10.0.0",
@@ -61,5 +61,8 @@
     "country-blocking",
     "ip-allowlist",
     "maintenance-mode"
-  ]
+  ],
+  "bugs": {
+    "url": "https://huloglobal.com/support"
+  }
 }

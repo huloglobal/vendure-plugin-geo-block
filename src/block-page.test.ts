@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * 0.16.0: the visitor-facing block / closed / maintenance page (shared card
  * design, escaping, accessible markup, accent contrast), the URL filter for

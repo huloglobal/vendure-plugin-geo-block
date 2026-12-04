@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Where a visitor's country comes from, in order:
  *   1. a trusted edge header (Cloudflare / Akamai / Fastly — see proxy-headers);

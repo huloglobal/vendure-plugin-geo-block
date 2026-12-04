@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Country sub-divisions for the per-channel admin UI. Keys are ISO
  * 3166-1 alpha-2 country codes; values are an array of

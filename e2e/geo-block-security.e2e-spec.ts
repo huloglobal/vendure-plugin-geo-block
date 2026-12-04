@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 import { startLicenceStub, trustLicenceStub } from './local-licence-env';
 import { mergeConfig, RequestContextService, SessionService, TransactionalConnection, User } from '@vendure/core';
 import { createTestEnvironment, registerInitializer, SimpleGraphQLClient, SqljsInitializer, testConfig } from '@vendure/testing';

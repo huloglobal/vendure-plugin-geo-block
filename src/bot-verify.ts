@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Reverse-DNS verification for crawlers that publish it (Googlebot, Bingbot).
  *

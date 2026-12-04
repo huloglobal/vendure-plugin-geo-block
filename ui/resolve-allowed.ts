@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Client-side port of `resolveAllowedCountries` (src/geo-regions.ts) so
  * the admin page can preview the resolved allow-list live while editing,

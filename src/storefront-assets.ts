@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Storefront-side assets served by the plugin: a drop-in helper JS
  * that a store can `<script src>` to get geo-blocking with zero code,

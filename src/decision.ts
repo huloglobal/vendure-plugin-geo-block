@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * The decision pipeline, shared by the public `/check` endpoint, the admin
  * simulator and the server-side purchase enforcement, so the three never

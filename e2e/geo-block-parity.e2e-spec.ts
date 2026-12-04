@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * 0.15.0 parity wave, end to end on the free tier (evaluation expired):
  * B4 (IPv6 CIDR, server-side preset limit on REST, GraphQL and the Channel

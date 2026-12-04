@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 import { describe, expect, it } from 'vitest';
 import { ipMatchesAny, isFreeTierPreset, isIpOrCidr, parseIp } from './geo-regions';
 import { getRealIp, normaliseIp } from './proxy-headers';

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Unit tests for the 0.15.0 features that need Vendure-ish plumbing:
  * reverse-DNS crawler verification, admin setting overrides, the premium

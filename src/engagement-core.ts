@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 HULO Global Limited
 /**
  * Pure building blocks for the Geo Block engagement features: stat keys
  * and labels, the set-up checks, report rows and the banner summary.
