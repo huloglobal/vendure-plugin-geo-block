@@ -10,20 +10,22 @@
  */
 import { startLicenceStub, trustLicenceStub } from './local-licence-env';
 import { mergeConfig } from '@vendure/core';
-import { createTestEnvironment, registerInitializer, SimpleGraphQLClient, SqljsInitializer, testConfig } from '@vendure/testing';
+import { createTestEnvironment, SimpleGraphQLClient, testConfig } from '@vendure/testing';
 import { gql } from 'graphql-tag';
 import type { Server } from 'http';
 import * as path from 'path';
 import { initialData } from '../../../e2e-shared/initial-data';
+import { e2eDatabase } from '../../../e2e-shared/db';
 import { GeoBlockPlugin } from '../src/plugin';
 
-registerInitializer('sqljs', new SqljsInitializer(path.join(__dirname, '__data__')));
+const DB = e2eDatabase({ sqljsDataDir: path.join(__dirname, '__data__') });
 
 const PORT = Number(process.env.GEO_PARITY_E2E_PORT || 3463);
 let TOKEN = '';
 
-describe('geo-block 0.15.0 parity (free tier)', () => {
+DB.describe(`geo-block 0.15.0 parity (free tier) (${DB.label})`, () => {
     const config = mergeConfig(testConfig, {
+        dbConnectionOptions: DB.dbConnectionOptions,
         apiOptions: { port: PORT },
         plugins: [GeoBlockPlugin.init({
             publicBaseUrl: `http://localhost:${PORT}`,

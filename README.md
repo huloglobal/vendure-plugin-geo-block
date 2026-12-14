@@ -93,7 +93,7 @@ import { GeoBlockChannelFields1763020800000 } from '@huloglobal/vendure-plugin-g
 ```
 
 It only adds missing columns (safe next to a generated migration), works on
-MariaDB/MySQL and PostgreSQL, and leaves purchase enforcement **off** on
+MySQL 8, MariaDB and PostgreSQL, and leaves purchase enforcement **off** on
 every existing channel.
 
 ### Admin UI

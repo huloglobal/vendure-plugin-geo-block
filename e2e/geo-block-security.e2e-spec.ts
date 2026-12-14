@@ -2,21 +2,23 @@
 // Copyright (C) 2026 HULO Global Limited
 import { startLicenceStub, trustLicenceStub } from './local-licence-env';
 import { mergeConfig, RequestContextService, SessionService, TransactionalConnection, User } from '@vendure/core';
-import { createTestEnvironment, registerInitializer, SimpleGraphQLClient, SqljsInitializer, testConfig } from '@vendure/testing';
+import { createTestEnvironment, SimpleGraphQLClient, testConfig } from '@vendure/testing';
 import { gql } from 'graphql-tag';
 import type { Server } from 'http';
 import * as path from 'path';
 import { initialData } from '../../../e2e-shared/initial-data';
+import { e2eDatabase } from '../../../e2e-shared/db';
 import { GeoBlockPlugin } from '../src/plugin';
 
-registerInitializer('sqljs', new SqljsInitializer(path.join(__dirname, '__data__')));
+const DB = e2eDatabase({ sqljsDataDir: path.join(__dirname, '__data__') });
 
 const PORT = 3062;
 let DEFAULT_TOKEN = '';
 const B_TOKEN = 'geo-e2e-channel-b';
 
-describe('geo-block security', () => {
+DB.describe(`geo-block security (${DB.label})`, () => {
     const config = mergeConfig(testConfig, {
+        dbConnectionOptions: DB.dbConnectionOptions,
         apiOptions: { port: PORT },
         plugins: [GeoBlockPlugin.init({ publicBaseUrl: `http://localhost:${PORT}` })],
     });

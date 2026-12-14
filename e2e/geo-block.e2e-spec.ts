@@ -2,17 +2,19 @@
 // Copyright (C) 2026 HULO Global Limited
 import './local-licence-env'; // keep test runs off the live licence server
 import { mergeConfig } from '@vendure/core';
-import { createTestEnvironment, registerInitializer, SqljsInitializer, testConfig } from '@vendure/testing';
+import { createTestEnvironment, testConfig } from '@vendure/testing';
 import * as path from 'path';
 import { initialData } from '../../../e2e-shared/initial-data';
+import { e2eDatabase } from '../../../e2e-shared/db';
 import { GeoBlockPlugin } from '../src/plugin';
 
-registerInitializer('sqljs', new SqljsInitializer(path.join(__dirname, '__data__')));
+const DB = e2eDatabase({ sqljsDataDir: path.join(__dirname, '__data__') });
 
 const PORT = 3061;
 
-describe('@huloglobal/vendure-plugin-geo-block', () => {
+DB.describe(`@huloglobal/vendure-plugin-geo-block (${DB.label})`, () => {
     const config = mergeConfig(testConfig, {
+        dbConnectionOptions: DB.dbConnectionOptions,
         apiOptions: { port: PORT },
         plugins: [
             GeoBlockPlugin.init({
