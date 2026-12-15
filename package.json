@@ -48,7 +48,7 @@
     "@vendure/core": "3.8.2",
     "nodemailer": "^6.10.1",
     "pg": "^8.23.1",
-    "typeorm": "^0.3.31",
+    "typeorm": "^1.1.4",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
   },
